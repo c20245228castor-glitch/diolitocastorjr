@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+  @theme {
+            --color-primary: #333333;
+            --color-secondary: #555555;
+            --color-accent: #b89b72;
+            --color-background: #f5f3ef;
+            --color-text: #ffffff;
+        }
+
+        @layer components {
+            .btn-primary {
+                @apply rounded-lg bg-primary px-4 py-2 text-white hover:bg-secondary dark:hover:bg-gray-800;
+            }
+
+            .btn-secondary {
+                @apply rounded-lg border border-primary px-4 py-2 text-primary hover:bg-primary hover:text-white;
+            }
+
+            .btn-accent {
+                @apply rounded-lg bg-accent px-4 py-2 text-white hover:opacity-80;
+            }
+        }

@@ -1,0 +1,71 @@
+---
+
+---
+
+
+    <div id="progressBar" class="fixed top-0 left-0 z-50 h-1 w-full origin-left bg-accent"></div>
+
+    <!-- Navigation -->
+    <nav class="flex flex-wrap items-center justify-between gap-4 bg-white p-5 shadow-sm dark:bg-gray-800">
+
+        <h1 class="text-2xl font-bold text-red-500">Diolito Castor Jr.</h1>
+
+        <ul class="flex flex-wrap items-center justify-center gap-4 text-sm">
+            <li><a href="/#home" class="hover:text-accent">Home</a></li>
+            <li><a href="/#about" class="hover:text-accent">About Us</a></li>
+            <li><a href="/#projects" class="hover:text-accent">Projects</a></li>
+            <li><a href="/#contact" class="hover:text-accent">Contact</a></li>
+
+        
+            <li>
+                <button id="darkModeToggle" class="btn-primary">
+                    🌙 Dark Mode
+                </button>
+            </li>
+        </ul>
+
+    </nav>
+
+
+<header id="home" class="bg-[#e9e3d9] px-6 py-20 text-primary dark:bg-gray-800 dark:text-white">
+
+        <h2 class="mb-4 text-4xl font-bold sm:text-5xl">
+            Good Day,
+            <span class="text-accent">Worms!</span>
+        </h2>
+
+        <p class="text-lg">
+            Don't face your fear, fear your face.
+        </p>
+        <button
+		id="replayBtn"
+		type="button"
+		class="mt-6 w-fit rounded-md  px-4 py-2 text-sm font-medium transition-colors dark:hover:bg-gray-800"
+	> <a href="#project" class="transition-colors btn-primary">
+                        Replay animation
+                    </a>
+
+	</button>
+
+    </header>
+
+<script is:inline>
+    const darkModeToggle = document.querySelector("#darkModeToggle");
+    const themeIcon = document.querySelector("#themeIcon");
+    const themeText = document.querySelector("#themeText");
+
+    function updateThemeButton() {
+        const isDark = document.documentElement.classList.contains("dark");
+        themeIcon.textContent = isDark ? "☀️" : "🌙";
+        themeText.textContent = isDark ? "Light mode" : "Dark mode";
+        darkModeToggle.setAttribute("aria-pressed", String(isDark));
+    }
+
+    darkModeToggle.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        localStorage.theme = isDark ? "dark" : "light";
+        updateThemeButton();
+    });
+
+    updateThemeButton();
+</script>
